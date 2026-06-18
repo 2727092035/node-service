@@ -1,0 +1,23 @@
+# 依赖目录，npm install 后生成，不应该提交。
+node_modules
+
+# TypeScript 构建产物，源代码在 src 中，dist 可随时重新生成。
+dist
+
+# 本地下载的 MongoDB 二进制、数据和日志，只用于本机学习运行，不应该提交。
+.local
+
+# 本地环境变量，通常包含数据库密码和 token。
+.env
+
+# macOS 自动生成的目录元数据。
+.DS_Store
+
+# 包管理器错误日志，属于本地临时排查文件。
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# 本地启动服务时输出的日志。
+.server.log
+.dev-server.log

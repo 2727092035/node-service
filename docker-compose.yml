@@ -1,0 +1,41 @@
+# 本文件用于本地开发环境启动 MongoDB。
+# 它不是生产部署模板；生产环境通常会使用云数据库或独立维护的 MongoDB 集群。
+services:
+  mongodb:
+    # MongoDB 7 是当前示例使用的数据库版本，本地和线上版本尽量保持一致。
+    image: mongo:7
+    container_name: enterprise-node-backend-mongodb
+    restart: unless-stopped
+    environment:
+      # root 账号只用于容器初始化和本地管理，业务服务通过连接串里的 app_user/app_password 访问。
+      MONGO_INITDB_ROOT_USERNAME: app_user
+      MONGO_INITDB_ROOT_PASSWORD: app_password
+    ports:
+      # 把容器内 27017 映射到本机 27017，Node 服务通过 127.0.0.1:27017 连接。
+      - "27017:27017"
+    volumes:
+      # 数据卷保证容器重启后数据不丢。
+      - mongodb-data:/data/db
+    healthcheck:
+      # 健康检查用于判断 MongoDB 是否真正可连接，而不只是容器进程已启动。
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--username",
+          "app_user",
+          "--password",
+          "app_password",
+          "--authenticationDatabase",
+          "admin",
+          "--eval",
+          "db.adminCommand('ping').ok"
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  # Docker 管理的数据卷名称。
+  mongodb-data:
